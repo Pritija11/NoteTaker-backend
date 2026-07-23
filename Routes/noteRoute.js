@@ -1,5 +1,6 @@
 import express from "express";
 
+import authMiddleware from "../middleware/authMiddleware.js";
 import {
   getNotes,
   createNote,
@@ -9,12 +10,12 @@ import {
 
 const router = express.Router();
 
-router.get("/", getNotes);
+router.get("/", authMiddleware, getNotes);
 
-router.post("/", createNote);
+router.post("/", authMiddleware, createNote);
 
-router.delete("/:id", deleteNote);
+router.delete("/:id", authMiddleware, deleteNote);
 
-router.put("/:id", updateNote);
+router.put("/:id", authMiddleware, updateNote);
 
 export default router;

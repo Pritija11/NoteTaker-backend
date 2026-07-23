@@ -2,7 +2,9 @@ import Note from "../Model/noteModel.js";
 
 // GET all notes
 export const getNotes = async (req, res) => {
-  const notes = await Note.find();
+  const userId = req.user?.id || req.user?._id || req.headers["x-user-id"];
+  const filter = userId ? { userId } : {};
+  const notes = await Note.find(filter);
   res.json(notes);
 };
 
@@ -12,6 +14,7 @@ export const createNote = async (req, res) => {
     title: req.body.title,
     body: req.body.body,
     category: req.body.category,
+    userId: req.body.userId || req.user?.id || req.user?._id || null,
   });
 
   await note.save();

@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import mongoose from "mongoose";
 
 import noteRoute from "./Routes/noteRoute.js";
+import authRoute from "./Routes/authRoutes.js";
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ mongoose
   .catch((err) => console.log(err));
 
 app.use("/api/notes", noteRoute);
+app.use("/api/auth", authRoute);
 
 const port = process.env.PORT || 5000;
 
